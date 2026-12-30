@@ -59,3 +59,17 @@ jobs:
             -i inventory.yml playbook.yml \
             --vault-password-file ~/.vault_pass.txt \
             --private-key ~/.ssh/id_ed25519
+
+      - name: Check that the committed nginx version is live
+        run: |
+          expected=$(sed -nE 's/^FROM nginx:([0-9.]+).*/\1/p' Dockerfile)
+          for _ in $(seq 1 10); do
+            live=$(curl -sI --max-time 10 https://purl.datalab-org.io | tr -d '\r' | sed -nE 's#^server: nginx/##Ip') || true
+            if [ "$live" = "$expected" ]; then
+              echo "nginx $live is live"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::Expected nginx $expected, but the server reports '$live'"
+          exit 1
