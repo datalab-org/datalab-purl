@@ -1,0 +1,14 @@
+---
+version: 2
+updates:
+  - package-ecosystem: docker
+    directories: ["/", "/ansible/roles/ssl/files", "/ansible/images/*"]
+    schedule:
+      interval: daily
+      time: "05:31"
+    groups:
+      nginx:
+        patterns: ["nginx"]
+    cooldown:
+      default-days: 3
+      exclude: ["nginx"]
