@@ -1,10 +1,21 @@
 ---
-- name: Build/pull certbot image
+# The image is a single pinned FROM line, so that dependabot can track the
+# upstream version; building it just tags the pulled base image
+- name: Copy certbot Dockerfile to remote
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/images/certbot/"
+    dest: /{{ ansible_user }}/images/certbot/
+    mode: "0644"
+    directory_mode: "0755"
+
+- name: Build certbot image
   community.docker.docker_image:
-    name: certbot/certbot:latest
-    source: pull
+    name: datalab-certbot
+    source: build
     state: present
     force_source: true
+    build:
+      path: /{{ ansible_user }}/images/certbot
 
 - name: Synchronize nginx files to remote
   ansible.posix.synchronize:
@@ -45,7 +56,7 @@
 - name: Launch certbot container
   community.docker.docker_container:
     name: datalab-certbot
-    image: certbot/certbot:latest
+    image: datalab-certbot
     network_mode: host
     volumes:
       - certbot-conf:/etc/letsencrypt
@@ -64,4 +75,4 @@
     weekday: "2"
     month: "*"
     job: |
-      docker run --rm -v certbot-www:/var/www/certbot -v certbot-conf:/etc/letsencrypt certbot/certbot:latest renew && docker exec datalab-purl nginx -s reload
+      docker run --rm -v certbot-www:/var/www/certbot -v certbot-conf:/etc/letsencrypt datalab-certbot renew && docker exec datalab-purl nginx -s reload
