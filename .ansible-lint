@@ -1,0 +1,9 @@
+---
+# Shared roles are linted in the datalab-ansible-terraform repository
+exclude_paths:
+  - .git/
+  - vendor/
+  - ansible/roles/common
+  - ansible/roles/ssh_hardening
+  - ansible/roles/fail2ban
+  - ansible/roles/apt_upgrade

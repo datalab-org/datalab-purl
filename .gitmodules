@@ -1,0 +1,3 @@
+[submodule "vendor/datalab-ansible-terraform"]
+	path = vendor/datalab-ansible-terraform
+	url = https://github.com/datalab-org/datalab-ansible-terraform
