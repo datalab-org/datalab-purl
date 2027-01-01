@@ -1,4 +1,9 @@
 ---
+# Tasks tagged [never, setup] obtain the initial certificate using a bootstrap
+# nginx container. They replace the running `datalab-purl` container, so they
+# only run when requested explicitly with `--tags all,setup` (e.g., on a new server).
+# The certbot image and renewal cron job are kept up to date on every run.
+
 # The image is a single pinned FROM line, so that dependabot can track the
 # upstream version; building it just tags the pulled base image
 - name: Copy certbot Dockerfile to remote
@@ -18,23 +23,27 @@
       path: /{{ ansible_user }}/images/certbot
 
 - name: Synchronize nginx files to remote
+  tags: [never, setup]
   ansible.posix.synchronize:
     src: "{{ role_path }}/files/"
     dest: /{{ ansible_user }}/nginx
 
 - name: Make directory for rendered configs
+  tags: [never, setup]
   ansible.builtin.file:
     state: directory
     path: /{{ ansible_user }}/nginx/rendered
     mode: "0744"
 
 - name: Render templated certbot config
+  tags: [never, setup]
   ansible.builtin.template:
     src: certbot-docker.sh.j2
     dest: /{{ ansible_user }}/nginx/rendered/certbot-docker.sh
     mode: "0744"
 
 - name: Build nginx image
+  tags: [never, setup]
   community.docker.docker_image:
     name: purl-nginx-ssl
     source: build
@@ -44,6 +53,7 @@
       path: /{{ ansible_user }}/nginx
 
 - name: Launch nginx container without services
+  tags: [never, setup]
   community.docker.docker_container:
     name: datalab-purl
     image: purl-nginx-ssl
@@ -51,9 +61,10 @@
     volumes:
       - certbot-conf:/etc/letsencrypt
       - certbot-www:/var/www/certbot
-    restart_policy: false
+    restart_policy: "no"
 
 - name: Launch certbot container
+  tags: [never, setup]
   community.docker.docker_container:
     name: datalab-certbot
     image: datalab-certbot
@@ -62,7 +73,7 @@
       - certbot-conf:/etc/letsencrypt
       - certbot-www:/var/www/certbot
       - /{{ ansible_user }}/nginx/rendered/certbot-docker.sh:/opt/certbot-docker.sh
-    restart_policy: false
+    restart_policy: "no"
     detach: true
     entrypoint:
       - /opt/certbot-docker.sh

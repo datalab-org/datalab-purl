@@ -12,3 +12,27 @@ updates:
     cooldown:
       default-days: 3
       exclude: ["nginx"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
+    cooldown:
+      default-days: 3
+
+  # ansible-core used by the deploy workflow
+  - package-ecosystem: pip
+    directory: /ansible
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 3
+
+  # Shared Ansible roles from datalab-ansible-terraform
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: weekly

@@ -23,6 +23,7 @@ COPY --from=builder /app/nginx/include/providers-nginx.conf /etc/nginx/include/
 COPY ./nginx/nginx.conf /etc/nginx/nginx.conf
 COPY ./nginx/include/ssl-nginx.conf /etc/nginx/include/ssl-nginx.conf
 COPY ./static/index.html /var/www/index.html
+COPY ./static/404.html /var/www/404.html
 RUN rm -f /etc/nginx/conf.d/default.conf
 EXPOSE 80
 EXPOSE 443

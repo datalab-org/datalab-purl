@@ -1,6 +1,8 @@
+{# Refcodes are restricted to the characters allowed in datalab item IDs, which also
+   prevents decoded control characters (e.g., %0d%0a) from reaching the Location header. #}
 {% for provider in providers %}
-location ~ /{{ provider['id'] }}:(.+)$ {
-    set $new_url {{ provider['api_url'] }}/items/$1?redirect-to-ui=true;
+location ~ ^/{{ provider['id'] }}:([A-Za-z0-9._-]+)$ {
+    set $new_url "{{ provider['api_url'] }}/items/$1?redirect-to-ui=true";
     if ($arg_token) {
         set $new_url "${new_url}&token=$arg_token";
     }

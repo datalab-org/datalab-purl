@@ -1,12 +1,32 @@
 ---
 - name: Run datalab purl service
   hosts: all
-  gather_facts: false
+  gather_facts: true
 
+  pre_tasks:
+    # Loads the default settings of the shared roles, without validating the
+    # settings that are only needed for a full datalab deployment
+    - name: Load defaults for the shared roles
+      ansible.builtin.import_role:
+        name: common
+        tasks_from: bootstrap
+      tags: [always]
+
+  # common, ssh_hardening, fail2ban and apt_upgrade are symlinks to the roles in
+  # the datalab-ansible-terraform submodule
   roles:
+    - role: ssh_hardening
+      name: Disable password SSH and harden sshd
+      tags: [hardening]
+    - role: fail2ban
+      name: Install and configure fail2ban
+      tags: [hardening]
+    - role: apt_upgrade
+      name: Upgrade packages and enable unattended upgrades
+      tags: [hardening]
+    # Initial certificate setup is opt-in: run with `--tags all,setup` on a new server
     - role: ssl
       name: Setup certbot for automated renewal
-      tags: [setup]
 
   vars:
     ghcr_token: !vault |
