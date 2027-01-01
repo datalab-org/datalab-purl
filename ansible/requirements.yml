@@ -1,18 +1,8 @@
 ---
-# Installed from GitHub at the commits of their releases, as Ansible Galaxy is offline
-# after a security incident (https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041)
-# The versions are: community.docker 3.8.1, ansible.posix 1.5.4, community.general 8.2.0 and
-# community.library_inventory_filtering_v1 1.1.5 (needed by community.docker)
 collections:
-  - name: https://github.com/ansible-collections/community.docker.git
-    type: git
-    version: 59a8220c7f16c068ef9df6aba8e4962c9bcb3435
-  - name: https://github.com/ansible-collections/ansible.posix.git
-    type: git
-    version: f48515aad3f253fd7f8a2830b42b0bd0fa6cd727
-  - name: https://github.com/ansible-collections/community.general.git
-    type: git
-    version: 980a9817f3e8f4a5f2e00223f7edfc56838cc61a
-  - name: https://github.com/ansible-collections/community.library_inventory_filtering.git
-    type: git
-    version: 5f70dd8678885157cb186e8b64382a30cab3e12f
+  - name: community.docker
+    version: 3.8.1
+  - name: ansible.posix
+    version: 1.5.4
+  - name: community.general
+    version: 8.2.0
