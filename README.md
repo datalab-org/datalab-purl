@@ -36,4 +36,4 @@ ansible-playbook -i inventory.yml playbook.yml --tags all,setup
 Dependabot (`.github/dependabot.yml`) watches the nginx, Python and certbot
 images, the GitHub Actions versions (pinned to commit SHAs) and the Ansible
 Python requirements. The Ansible collections in `ansible/requirements.yml` are
-pinned to commits on GitHub and must be updated manually.
+pinned to exact versions and must be updated manually.
