@@ -6,7 +6,7 @@
 
 FROM ghcr.io/datalab-org/datalab-federation:latest AS federation
 
-FROM python:3.12-alpine AS builder
+FROM python:3.15-alpine AS builder
 RUN apk add --no-cache make
 ARG COMBINED_FILENAME="/app/combined.yaml"
 WORKDIR /app
